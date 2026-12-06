@@ -1,22 +1,22 @@
 %%%
-title = "AAuth Protocol"
+title = "AAuth Protocol 1.0 – draft 00"
 abbrev = "AAuth-Protocol"
-ipr = "trust200902"
-area = "Security"
-workgroup = "TBD"
+ipr = "none"
+workgroup = "OpenID AAuth"
+date = 2026-12-06T00:00:00Z
 keyword = ["agent", "authentication", "authorization", "http", "signatures"]
 
 [seriesInfo]
 status = "standard"
 name = "Internet-Draft"
-value = "draft-hardt-oauth-aauth-protocol-latest"
-stream = "IETF"
+value = "aauth-protocol-1_0"
 
 
 [[author]]
 initials = "D."
 surname = "Hardt"
 fullname = "Dick Hardt"
+role = "editor"
 organization = "Hellō"
   [author.address]
   email = "dick.hardt@gmail.com"
@@ -58,16 +58,15 @@ organization = "Hellō"
   </front>
 </reference>
 
-<reference anchor="I-D.hardt-httpbis-signature-key" target="https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key">
+<reference anchor="OpenID.SignatureKeys" target="https://openid.net/specs/openid-signature-keys-1_0.html">
   <front>
-    <title>HTTP Signature Keys</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>OpenID Signature Keys 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
     <author initials="T." surname="Meunier" fullname="Thibault Meunier">
       <organization>Cloudflare</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
@@ -81,13 +80,12 @@ organization = "Hellō"
   </front>
 </reference>
 
-<reference anchor="I-D.hardt-aauth-r3" target="https://datatracker.ietf.org/doc/draft-hardt-aauth-r3">
+<reference anchor="AAuth.R3" target="https://openid.net/specs/aauth-r3-1_0.html">
   <front>
-    <title>AAuth Rich Resource Requests (R3)</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>AAuth Rich Resource Requests (R3) 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
@@ -118,27 +116,25 @@ organization = "Hellō"
   </front>
 </reference>
 
-<reference anchor="I-D.hardt-aauth-events" target="https://datatracker.ietf.org/doc/draft-hardt-aauth-events">
+<reference anchor="AAuth.Events" target="https://openid.net/specs/aauth-events-1_0.html">
   <front>
-    <title>AAuth Events</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>AAuth Events 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
-<reference anchor="I-D.hardt-aauth-budgets" target="https://datatracker.ietf.org/doc/draft-hardt-aauth-budgets">
+<reference anchor="AAuth.Budgets" target="https://openid.net/specs/aauth-budgets-1_0.html">
   <front>
-    <title>AAuth Budgets</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>AAuth Budgets 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
-<reference anchor="OpenID.Federation.WellKnownBinding" target="https://dickhardt.github.io/well-known-binding/main.html">
+<reference anchor="OpenID.Federation.WellKnownBinding" target="https://openid.net/specs/openid-federation-well-known-binding-1_0.html">
   <front>
     <title>OpenID Federation Well-Known Binding 1.0</title>
     <author initials="D." surname="Hardt" fullname="Dick Hardt">
@@ -148,29 +144,27 @@ organization = "Hellō"
   </front>
 </reference>
 
-<reference anchor="I-D.hardt-aauth-supervision" target="https://dickhardt.github.io/AAuth/draft-hardt-aauth-supervision.html">
+<reference anchor="AAuth.Supervision" target="https://openid.net/specs/aauth-supervision-1_0.html">
   <front>
-    <title>AAuth Supervision</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>AAuth Supervision 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
 
 .# Abstract
 
-This document defines the AAuth authorization protocol for agent-to-resource authorization and identity claim retrieval. The protocol supports five resource access modes — agent identity, resource-managed (two-party), person identity, PS authorization (three-party), and federated authorization (four-party) — with agent governance as an orthogonal layer. It builds on the HTTP Signature Keys specification ([@!I-D.hardt-httpbis-signature-key]) for HTTP Message Signatures and key discovery.
+This document defines the AAuth authorization protocol for agent-to-resource authorization and identity claim retrieval. The protocol supports five resource access modes — agent identity, resource-managed (two-party), person identity, PS authorization (three-party), and federated authorization (four-party) — with agent governance as an orthogonal layer. It builds on the OpenID Signature Keys specification ([@!OpenID.SignatureKeys]) for HTTP Message Signatures and key discovery.
 
 .# Discussion Venues
 
-*Note: This section is to be removed before publishing as an RFC.*
+[[ To be removed from the final specification ]]
 
+Discussion of this specification takes place in the OpenID Foundation AAuth Working Group, on the openid-specs-aauth mailing list (https://lists.openid.net/mailman/listinfo/openid-specs-aauth).
 
-This document is part of the AAuth specification family.
-Related documents and open issues can be found at https://github.com/dickhardt/AAuth.
-Raw markdown source is at https://raw.githubusercontent.com/dickhardt/AAuth/refs/heads/main/draft-hardt-oauth-aauth-protocol.md
+Source for this draft and an issue tracker can be found at https://github.com/openid/aauth-protocol.
 
 {mainmatter}
 
@@ -194,9 +188,9 @@ Agents don't work this way. They discover resources at runtime. They execute lon
 
 ## What AAuth Provides
 
-Every agent instance has its own identifier and signing key, and every request it makes is bound to that key by an HTTP Message Signature ([@!RFC9421]): no credential is a bearer credential, and none needs pre-registration, so the first API call to a resource is the registration. A person server represents the person — asserting who the agent acts for, managing consent and missions, relaying interactions and payments, and recording what the agent did — and federates with the access servers that guard resources across trust domains. Each party adopts independently. Asynchronous event delivery to agents is defined in AAuth Events ([@?I-D.hardt-aauth-events]).
+Every agent instance has its own identifier and signing key, and every request it makes is bound to that key by an HTTP Message Signature ([@!RFC9421]): no credential is a bearer credential, and none needs pre-registration, so the first API call to a resource is the registration. A person server represents the person — asserting who the agent acts for, managing consent and missions, relaying interactions and payments, and recording what the agent did — and federates with the access servers that guard resources across trust domains. Each party adopts independently. Asynchronous event delivery to agents is defined in AAuth Events ([@?AAuth.Events]).
 
-The HTTP Signature Keys specification ([@!I-D.hardt-httpbis-signature-key]) defines how signing keys are bound to JWTs and discovered via well-known metadata, and how agents present cryptographic identity using HTTP Message Signatures ([@!RFC9421]). This specification defines the `AAuth-Requirement`, `AAuth-Access`, and `AAuth-Capabilities` headers, and the authorization protocol across five resource access modes.
+The OpenID Signature Keys specification ([@!OpenID.SignatureKeys]) defines how signing keys are bound to JWTs and discovered via well-known metadata, and how agents present cryptographic identity using HTTP Message Signatures ([@!RFC9421]). This specification defines the `AAuth-Requirement`, `AAuth-Access`, and `AAuth-Capabilities` headers, and the authorization protocol across five resource access modes.
 
 Because agent identity is independent and self-contained, AAuth is designed for incremental adoption: each party can add support independently, and rollout does not need to be coordinated. A resource that verifies an agent's signature can manage access by identity alone, with no other infrastructure; adding a person server and an access server is additive. The five resource access modes are introduced in (#protocol-overview) and the adoption path in (#incremental-adoption).
 
@@ -206,7 +200,7 @@ AAuth builds on existing standards and design patterns:
 
 - **OpenID Connect vocabulary**: AAuth reuses OpenID Connect scope values, identity claims, and enterprise extensions ([@OpenID.Enterprise]), lowering the adoption barrier for identity-aware resources.
 - **Well-known metadata and key discovery**: Servers publish metadata at well-known URLs ([@!RFC8615]) and signing keys via JWKS endpoints, following the pattern established by OAuth Authorization Server Metadata ([@RFC8414]) and OpenID Connect Discovery ([@OpenID.Core]).
-- **HTTP Message Signatures**: All requests are signed with HTTP Message Signatures ([@!RFC9421]) using keys bound to tokens conveyed via the Signature-Key header ([@!I-D.hardt-httpbis-signature-key]), providing proof-of-possession, identity, and message integrity on every call.
+- **HTTP Message Signatures**: All requests are signed with HTTP Message Signatures ([@!RFC9421]) using keys bound to tokens conveyed via the Signature-Key header ([@!OpenID.SignatureKeys]), providing proof-of-possession, identity, and message integrity on every call.
 
 ## Related Specifications {#related-specifications}
 
@@ -214,18 +208,18 @@ Built On lists what AAuth depends on. The following documents build on this one 
 
 | Document | Relationship |
 |---|---|
-| HTTP Signature Keys ([@!I-D.hardt-httpbis-signature-key]) | Required (normative); also listed in Built On |
+| OpenID Signature Keys ([@!OpenID.SignatureKeys]) | Required (normative); also listed in Built On |
 | AAuth Bootstrap ([@?I-D.hardt-aauth-bootstrap]) | Informational: agent provider enrollment and agent token issuance |
-| AAuth R3 ([@?I-D.hardt-aauth-r3]) | Extension: vocabulary-based authorization, `per-call` access mode |
-| AAuth Budgets ([@?I-D.hardt-aauth-budgets]) | Extension: spending ceilings for metered resources |
-| AAuth Events ([@?I-D.hardt-aauth-events]) | Extension: event delivery through the agent provider |
+| AAuth R3 ([@?AAuth.R3]) | Extension: vocabulary-based authorization, `per-call` access mode |
+| AAuth Budgets ([@?AAuth.Budgets]) | Extension: spending ceilings for metered resources |
+| AAuth Events ([@?AAuth.Events]) | Extension: event delivery through the agent provider |
 | OpenID Federation Well-Known Binding ([@?OpenID.Federation.WellKnownBinding]) | Optional: binds metadata and JWKS to an OpenID Federation Trust Chain (OpenID draft) |
-| AAuth Supervision ([@?I-D.hardt-aauth-supervision]) | PS ↔ supervision server (editor's draft, not yet submitted) |
+| AAuth Supervision ([@?AAuth.Supervision]) | PS ↔ supervision server (editor's draft, not yet submitted) |
 | Mission control | Planned: `mission_control_endpoint` operations and administrative principals |
 
 # Conventions and Definitions
 
-{::boilerplate bcp14-tagged}
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [@!RFC2119] [@!RFC8174] when, and only when, they appear in all capitals, as shown here.
 
 In HTTP examples throughout this document, line breaks and indentation are added for readability. Actual HTTP messages do not contain these extra line breaks. Examples of signed requests show the `Signature-Key` header and omit the `Signature-Input`, `Signature`, and `Content-Digest` headers that every signed request carries; the fully bound form is shown in (#aauth-access), (#authorization-endpoint-request), and (#covered-components).
 
@@ -256,7 +250,7 @@ Protocol concepts:
 - **Mission**: A scoped authorization context for agent governance (#missions). Required when the person's PS requires governance over the agent's actions. A mission is a JSON object containing structured fields (agent, approved_at, approved tools) and a Markdown description. Identified by the PS that approved it and the SHA-256 hash of the mission JSON (`s256`). Missions are proposed by agents and approved by the PS and person.
 - **Mission Log**: The ordered record of all agent↔PS interactions within a mission — token requests, permission requests, audit records, interaction requests, and clarification chats. The PS maintains the log and uses it to evaluate whether each new request is consistent with the mission's intent (#mission-log).
 - **Supervision**: The evaluation of one act — a token request, a permission request, a mission update — against the mission's intent, the prior log entries, and the person's policy (#policy-evaluation-points). Governance names the layer: missions plus permission, audit, and interaction relay. Supervision names the decision made within it, and the Supervisor makes it.
-- **HTTP Sig**: An HTTP Message Signature ([@!RFC9421]) created per the AAuth HTTP Message Signatures profile defined in this specification (#http-message-signatures-profile), using a key conveyed via the `Signature-Key` header ([@!I-D.hardt-httpbis-signature-key]).
+- **HTTP Sig**: An HTTP Message Signature ([@!RFC9421]) created per the AAuth HTTP Message Signatures profile defined in this specification (#http-message-signatures-profile), using a key conveyed via the `Signature-Key` header ([@!OpenID.SignatureKeys]).
 - **Markdown**: AAuth uses Markdown ([@CommonMark]) as the human-readable content format for mission descriptions, justifications, clarifications, scope descriptions, and the `detail` member of error responses (#error-response-format). Implementations MUST sanitize Markdown before rendering to users. **Editor's note:** recommended section structures for the Markdown-valued parameters of this document (mission descriptions, updates, and completion summaries; justifications; clarifications and clarification responses; permission, audit, and interaction descriptions) are to be defined together in a later revision, so that they are consistent across parameters.
 - **Interaction**: User authentication, consent, or other action at an interaction endpoint (#user-interaction). Triggered when a server returns `202 Accepted` with `requirement=interaction`.
 - **Justification**: A Markdown string provided by the agent declaring why access is needed, presented to the user by the PS during consent (#ps-token-endpoint).
@@ -486,7 +480,7 @@ Common collocations:
 - **Agent + AP**: A self-hosted agent is its own agent provider, self-issuing agent tokens signed by a key the user controls ([@?I-D.hardt-aauth-bootstrap]).
 - **Org-wide bundle**: One organizational server operates AP + PS + AS for employees and internal resources, with federation only at the boundary when an internal agent reaches an external resource.
 
-The **Supervisor** performs supervision (#policy-evaluation-points): the Person by default, or a **supervision server (SS)** the PS MAY delegate to. Supervision is an independent protocol, defined in AAuth Supervision ([@?I-D.hardt-aauth-supervision]), and an implementation may treat supervision as internal to the PS. Nothing an agent, resource, or AS sees changes with who supervises.
+The **Supervisor** performs supervision (#policy-evaluation-points): the Person by default, or a **supervision server (SS)** the PS MAY delegate to. Supervision is an independent protocol, defined in AAuth Supervision ([@?AAuth.Supervision]), and an implementation may treat supervision as internal to the PS. Nothing an agent, resource, or AS sees changes with who supervises.
 
 ## Policy Evaluation Points {#policy-evaluation-points}
 
@@ -524,7 +518,7 @@ An AP does four things in the protocol:
 - **Evaluates policy.** The AP decides whether to keep treating an agent as authorized, and enforces that decision by issuing or refusing fresh agent tokens (#policy-evaluation-points). Agent tokens SHOULD NOT live longer than 24 hours (#agent-token-structure), so the decision is revisited at least that often.
 - **Revokes agent tokens.** When an agent can no longer be trusted, the AP revokes its agent token at the agent's PS (#token-revocation). The PS is the only recipient of an agent token revocation.
 
-An AP MAY be collocated with other roles: a self-hosted agent is its own AP, and a resource that acts as an agent for downstream calls MUST be its own AP (#roles). An AP that supports AAuth Events ([@?I-D.hardt-aauth-events]) also receives event tokens from resources on behalf of its agents.
+An AP MAY be collocated with other roles: a self-hosted agent is its own AP, and a resource that acts as an agent for downstream calls MUST be its own AP (#roles). An AP that supports AAuth Events ([@?AAuth.Events]) also receives event tokens from resources on behalf of its agents.
 
 An AP is named in both things it issues: the `domain` part of each agent identifier it assigns (#agent-identifiers), and the `iss` of each agent token it signs (#agent-tokens).
 
@@ -572,7 +566,7 @@ Agent providers MAY include additional claims in the agent token. Companion spec
 
 ### Agent Token Usage
 
-Agents present agent tokens via the `Signature-Key` header ([@!I-D.hardt-httpbis-signature-key]) under the `jwt` scheme:
+Agents present agent tokens via the `Signature-Key` header ([@!OpenID.SignatureKeys]) under the `jwt` scheme:
 
 ```http
 Signature-Key: sig=jwt;
@@ -625,7 +619,7 @@ AAuth-Requirement: requirement=agent-token;
 
 Presenting the same agent token again does not satisfy the requirement when it lacks a named claim. The agent obtains an agent token carrying the claim from its agent provider (#agent-token-structure), or surfaces the requirement as an error.
 
-`requirement=agent-token` asks for an AAuth agent token (`typ: aa-agent+jwt`) in particular. An `Accept-Signature-Scheme` challenge ([@!I-D.hardt-httpbis-signature-key]) names schemes, and so would accept any key those schemes can convey; a resource challenging an AAuth agent uses `requirement=agent-token` instead (#scheme-rejection).
+`requirement=agent-token` asks for an AAuth agent token (`typ: aa-agent+jwt`) in particular. An `Accept-Signature-Scheme` challenge ([@!OpenID.SignatureKeys]) names schemes, and so would accept any key those schemes can convey; a resource challenging an AAuth agent uses `requirement=agent-token` instead (#scheme-rejection).
 
 ## Resource-Managed Authorization {#resource-managed-auth}
 
@@ -725,7 +719,7 @@ A resource MAY publish an `authorization_endpoint` in its metadata (#resource-me
 
 **Request parameters:**
 
-- `scope` (REQUIRED unless a companion specification defines a replacement request parameter, such as R3's `r3_operations` ([@?I-D.hardt-aauth-r3])): A space-separated string of scope values the agent is requesting (#scopes).
+- `scope` (REQUIRED unless a companion specification defines a replacement request parameter, such as R3's `r3_operations` ([@?AAuth.R3])): A space-separated string of scope values the agent is requesting (#scopes).
 - `account` (OPTIONAL): A string identifying which account at the resource the authorization is for, drawn from the resource's own account namespace (#account-binding).
 
 ```http
@@ -810,7 +804,7 @@ A resource token carries no agent identifier. The recipient learns the agent's i
 
 Optional payload claims:
 
-- `scope`: Requested scopes, as a space-separated string. Present unless a companion specification defines an authorization claim that replaces it, as R3 does ([@?I-D.hardt-aauth-r3]).
+- `scope`: Requested scopes, as a space-separated string. Present unless a companion specification defines an authorization claim that replaces it, as R3 does ([@?AAuth.R3]).
 - `account`: Echoes the `account` parameter of the request that produced this token (#account-binding).
 - `login_hint`: A hint about who the authorization is for, per [@!OpenID.Core] Section 3.1.2.1, for a resource that knows it. The agent passes the value to its PS as the `login_hint` parameter of the token request (#ps-token-endpoint) and MUST NOT alter it. The PS MAY ignore it. A resource MUST check the claims in the auth token it receives against what it asked for rather than assuming the hint was honored.
 - `mission_s256`: REQUIRED when the presented token carried one, copied unchanged.
@@ -960,7 +954,7 @@ A person token MUST NOT contain `scope` or `account`.
 
 ### Person Token Usage {#person-token-usage}
 
-Agents present person tokens via the `Signature-Key` header ([@!I-D.hardt-httpbis-signature-key]) under the `jwt` scheme, in place of the agent token:
+Agents present person tokens via the `Signature-Key` header ([@!OpenID.SignatureKeys]) under the `jwt` scheme, in place of the agent token:
 
 ```http
 Signature-Key: sig=jwt;
@@ -1097,7 +1091,7 @@ Recipients of a callback with an `error` parameter MUST NOT treat the pending re
 
 A consent surface carries content from two sources, and the person deciding needs to know which is which.
 
-**Resource-asserted** content comes from the party that will carry out the access: the `name`, `description`, `logo_uri`, and `scope_descriptions` in the resource's metadata (#resource-metadata), any claim in the resource token (#resource-tokens), and the `display` section of an R3 document ([@?I-D.hardt-aauth-r3]).
+**Resource-asserted** content comes from the party that will carry out the access: the `name`, `description`, `logo_uri`, and `scope_descriptions` in the resource's metadata (#resource-metadata), any claim in the resource token (#resource-tokens), and the `display` section of an R3 document ([@?AAuth.R3]).
 
 **Agent-asserted** content comes from the party asking for the access: the `justification`, `platform`, and `device` parameters of the token request (#ps-token-endpoint), and the agent's clarification responses (#clarification-chat). The agent chooses the words and gains from being believed.
 
@@ -1369,7 +1363,7 @@ The agent is the party to absorb this: it holds every token in the chain. An age
 
 Refresh runs from the top of the chain: the agent token first (#agent-tokens), then the person token (#person-token-endpoint), then the resource token and auth token against it. Refreshing in the other order produces a token capped by one about to expire.
 
-Refresh is not required when the agent will present the token no further. An agent MAY also renew reactively, presenting an auth token until the resource answers `401` with `expired_jwt` ([@!I-D.hardt-httpbis-signature-key]) and then re-authorizing, for a request that is idempotent and can bear the extra round trip. The margin matters most for a token another party will name and pass on: presenting one inside the margin risks `expired_presented_token` downstream (#token-endpoint-error-codes) after the resource has already accepted it.
+Refresh is not required when the agent will present the token no further. An agent MAY also renew reactively, presenting an auth token until the resource answers `401` with `expired_jwt` ([@!OpenID.SignatureKeys]) and then re-authorizing, for a request that is idempotent and can bear the extra round trip. The margin matters most for a token another party will name and pass on: presenting one inside the margin risks `expired_presented_token` downstream (#token-endpoint-error-codes) after the resource has already accepted it.
 
 # Mission {#missions}
 
@@ -1876,7 +1870,7 @@ The auth token MAY include additional claims registered in the IANA JSON Web Tok
 
 ### Auth Token Usage
 
-Agents present auth tokens via the `Signature-Key` header ([@!I-D.hardt-httpbis-signature-key]) under the `jwt` scheme:
+Agents present auth tokens via the `Signature-Key` header ([@!OpenID.SignatureKeys]) under the `jwt` scheme:
 
 ```http
 Signature-Key: sig=jwt;
@@ -2066,7 +2060,7 @@ One exception: when `localhost_callback_allowed` is `true` in the agent's metada
 
 Participants publish metadata at well-known URLs ([@!RFC8615]).
 
-When fetching a metadata document, implementations MUST verify that it contains an `issuer` member, and that the `issuer` value matches the URL the document was retrieved from (the URL minus the `/.well-known/{dwk}` suffix), compared by byte equality. A document with no `issuer` MUST be rejected with `issuer_missing`; one whose `issuer` does not match MUST be rejected with `issuer_mismatch` ([@!I-D.hardt-httpbis-signature-key]). This is the check [@!RFC8414], Section 3.3 requires of authorization server metadata, and it prevents a document hosted at one domain from claiming the `issuer` of another.
+When fetching a metadata document, implementations MUST verify that it contains an `issuer` member, and that the `issuer` value matches the URL the document was retrieved from (the URL minus the `/.well-known/{dwk}` suffix), compared by byte equality. A document with no `issuer` MUST be rejected with `issuer_missing`; one whose `issuer` does not match MUST be rejected with `issuer_mismatch` ([@!OpenID.SignatureKeys]). This is the check [@!RFC8414], Section 3.3 requires of authorization server metadata, and it prevents a document hosted at one domain from claiming the `issuer` of another.
 
 The issuer check and JWKS discovery (#jwks-discovery) trust the origin: whoever can answer for it over HTTPS can publish metadata and keys for it. A deployment that needs a stronger binding MAY bind its metadata documents and JWKS to an OpenID Federation Trust Chain per OpenID Federation Well-Known Binding 1.0 ([@?OpenID.Federation.WellKnownBinding]).
 
@@ -2076,7 +2070,7 @@ The following fields are defined identically across all four metadata documents 
 |-------|-------------|-------------|
 | `issuer` | REQUIRED | The server's HTTPS URL. MUST match the URL the document was fetched from. Placed in the `iss` claim of JWTs issued by this server. |
 | `jwks_uri` | REQUIRED (see per-role) | URL to the server's JSON Web Key Set. |
-| `accept_signature_algs` | OPTIONAL | JSON array of fully-specified JWS algorithm identifiers the server's verifier accepts, exactly the set. Same semantics as the `Accept-Signature-Alg` response header ([@!I-D.hardt-httpbis-signature-key]). One list per server, covering every endpoint. A server MAY omit it. |
+| `accept_signature_algs` | OPTIONAL | JSON array of fully-specified JWS algorithm identifiers the server's verifier accepts, exactly the set. Same semantics as the `Accept-Signature-Alg` response header ([@!OpenID.SignatureKeys]). One list per server, covering every endpoint. A server MAY omit it. |
 | `name` | OPTIONAL | Human-readable display name. |
 | `description` | OPTIONAL | Markdown string describing the server, for display at consent screens or dashboards. Implementations MUST sanitize before rendering. |
 | `logo_uri` | OPTIONAL | URL to the server's logo. MUST use `https`. |
@@ -2115,7 +2109,7 @@ Role-specific fields:
 - `issuer` (REQUIRED): The agent provider's HTTPS URL (the `domain` in agent identifiers it issues). Placed in the `iss` claim of agent tokens.
 - `jwks_uri` (REQUIRED): URL to the agent provider's JSON Web Key Set.
 - `callback_endpoint` (OPTIONAL): The agent's HTTPS callback endpoint URL (#user-interaction).
-- `event_endpoint` (OPTIONAL): HTTPS URL at which the AP receives event tokens from resources. Required if the AP supports AAuth Events ([@?I-D.hardt-aauth-events]).
+- `event_endpoint` (OPTIONAL): HTTPS URL at which the AP receives event tokens from resources. Required if the AP supports AAuth Events ([@?AAuth.Events]).
 - `localhost_callback_allowed` (OPTIONAL): Boolean. Default: `false`.
 
 ### Person Server Metadata {#ps-metadata}
@@ -2216,7 +2210,7 @@ Role-specific fields:
 
 - `issuer` (REQUIRED): The resource's HTTPS URL. Placed in the `iss` claim of resource tokens.
 - `jwks_uri` (REQUIRED when the resource issues resource tokens or makes signed calls): URL to the resource's JSON Web Key Set. A resource that only verifies agent signatures has no keys to publish and MAY omit it.
-- `access_mode` (OPTIONAL): The credential flow the resource expects, so an agent can plan its first call. Values defined by this document: `agent-token` (the agent signs with its agent token), `person-token` (the agent signs with a person token), `session-token` (the agent completes the resource's interaction flow and receives a session token via `AAuth-Access`), and `auth-token` (the agent obtains an auth token from its PS using a resource token; the initial call MUST present a person token). Default: `agent-token`. Extensions MAY define further values, recorded in the AAuth Access Mode Value Registry (#aauth-access-mode-value-registry); R3 ([@?I-D.hardt-aauth-r3]) defines `per-call`. An agent that does not recognize a value proceeds as with no declaration. The declaration is advisory: a resource MAY return any `AAuth-Requirement` at runtime (#requirement-responses) and MAY apply different modes to different endpoints. An agent MAY use `access_mode` to skip resources its setup cannot satisfy, for example a PS-less agent and `auth-token`.
+- `access_mode` (OPTIONAL): The credential flow the resource expects, so an agent can plan its first call. Values defined by this document: `agent-token` (the agent signs with its agent token), `person-token` (the agent signs with a person token), `session-token` (the agent completes the resource's interaction flow and receives a session token via `AAuth-Access`), and `auth-token` (the agent obtains an auth token from its PS using a resource token; the initial call MUST present a person token). Default: `agent-token`. Extensions MAY define further values, recorded in the AAuth Access Mode Value Registry (#aauth-access-mode-value-registry); R3 ([@?AAuth.R3]) defines `per-call`. An agent that does not recognize a value proceeds as with no declaration. The declaration is advisory: a resource MAY return any `AAuth-Requirement` at runtime (#requirement-responses) and MAY apply different modes to different endpoints. An agent MAY use `access_mode` to skip resources its setup cannot satisfy, for example a PS-less agent and `auth-token`.
 - `authorization_endpoint` (OPTIONAL): URL where agents request authorization (#authorization-endpoint-request). When absent, the resource issues resource tokens with `401` or deferred `202` responses (#deferred-auth-token), and interaction requirements with `202` responses (#interaction-required).
 - `scope_descriptions` (OPTIONAL): Object mapping scope values to Markdown strings for consent display (#scopes).
 - `signature_window` (OPTIONAL): Integer. The signature validity window in seconds for the `created` timestamp (#verification). Default: 60. A resource MAY advertise a larger value for agents with poor clock synchronization, or a smaller one.
@@ -2245,7 +2239,7 @@ The target MUST be a server identifier (#server-identifiers) followed by `/.well
 
 A resource SHOULD include the relation on the page at its `documentation_uri`. A response MAY carry more than one `aauth-resource` link when it describes several resources, each a resource identifier of its own. The relation says nothing about the response that carries it: a `401` from a resource endpoint still carries its requirement in `AAuth-Requirement`, and an agent MUST NOT treat the link as a substitute for it.
 
-Verifiers do not use this relation. A party verifying a token or a signature discovers keys from the signer's `iss` and `dwk` ([@!I-D.hardt-httpbis-signature-key]), never from a link in content (#link-relation-security).
+Verifiers do not use this relation. A party verifying a token or a signature discovers keys from the signer's `iss` and `dwk` ([@!OpenID.SignatureKeys]), never from a link in content (#link-relation-security).
 
 ## HTTP Message Signatures Profile {#http-message-signatures-profile}
 
@@ -2255,7 +2249,7 @@ This section profiles HTTP Message Signatures ([@!RFC9421]) for AAuth. Signing r
 
 Every party MUST support `Ed25519` ([@!RFC8032]) and SHOULD support `ES256`. Algorithm identifiers are values from the IANA "JSON Web Signature and Encryption Algorithms" registry [@!IANA.JOSE.Algorithms], carried in the `alg` member of the JWK ([@!RFC7517]).
 
-Every key AAuth conveys or references is subject to the Algorithm Determination rules of the HTTP Signature Keys specification ([@!I-D.hardt-httpbis-signature-key]). In particular:
+Every key AAuth conveys or references is subject to the Algorithm Determination rules of the OpenID Signature Keys specification ([@!OpenID.SignatureKeys]). In particular:
 
 - The `alg` member MUST be present and MUST be a fully-specified identifier, one that determines the signature operation completely, including curve and hash. A verifier MUST reject a key whose `alg` is absent.
 - The polymorphic `EdDSA` identifier MUST NOT be used. Use `Ed25519` (or `Ed448`), which [@!RFC9864] registered as its fully-specified replacements.
@@ -2266,7 +2260,7 @@ Every key AAuth conveys or references is subject to the Algorithm Determination 
 
 ### Keying Material {#keying-material}
 
-The signing key is conveyed in the `Signature-Key` header ([@!I-D.hardt-httpbis-signature-key]). Agents MUST use the `jwt` scheme, presenting a token that carries their public key in `cnf`; agents MUST NOT use the `jwks_uri` or `hwk` scheme for AAuth resource, PS, or AS requests. Which token the agent presents depends on what the recipient needs to know. All three carry the same key in `cnf`, so signature verification is identical.
+The signing key is conveyed in the `Signature-Key` header ([@!OpenID.SignatureKeys]). Agents MUST use the `jwt` scheme, presenting a token that carries their public key in `cnf`; agents MUST NOT use the `jwks_uri` or `hwk` scheme for AAuth resource, PS, or AS requests. Which token the agent presents depends on what the recipient needs to know. All three carry the same key in `cnf`, so signature verification is identical.
 
 | Token | Presented to | Asserts |
 |---|---|---|
@@ -2274,7 +2268,7 @@ The signing key is conveyed in the `Signature-Key` header ([@!I-D.hardt-httpbis-
 | Person token (#person-tokens) | a resource, at its authorization endpoint or where it requires the person's identity | which person |
 | Auth token (#auth-tokens) | a resource, once it has authorized the agent | what is authorized |
 
-A PS, AS, AP, or resource making a request this document defines in its own right — a PS-to-AS token request (#ps-to-as-token-request), a revocation (#token-revocation), or a request to the pending URL either one returns — MUST use the `jwks_uri` scheme. A companion specification MAY define the scheme for requests it defines, as AAuth Events ([@?I-D.hardt-aauth-events]) does with `self-jwt`. The `id` parameter MUST be the server's `issuer` as published in its metadata (#metadata-documents), and `dwk` MUST be that metadata document's well-known name: `aauth-person.json`, `aauth-access.json`, `aauth-agent.json`, or `aauth-resource.json`.
+A PS, AS, AP, or resource making a request this document defines in its own right — a PS-to-AS token request (#ps-to-as-token-request), a revocation (#token-revocation), or a request to the pending URL either one returns — MUST use the `jwks_uri` scheme. A companion specification MAY define the scheme for requests it defines, as AAuth Events ([@?AAuth.Events]) does with `self-jwt`. The `id` parameter MUST be the server's `issuer` as published in its metadata (#metadata-documents), and `dwk` MUST be that metadata document's well-known name: `aauth-person.json`, `aauth-access.json`, `aauth-agent.json`, or `aauth-resource.json`.
 
 ```http
 Signature-Key: sig=jwks_uri;id="https://ps.example";
@@ -2334,19 +2328,19 @@ Agents SHOULD NOT include the `keyid` parameter ([@!RFC9421], Section 5.1). If `
 
 An AAuth request's `Signature-Key` header carries exactly one member. A server verifies the signature whose label that member names, and returns `invalid_signature` when `Signature-Key` has more than one member. A request MAY carry other signatures, such as one a proxy adds with a key established by other means ([@!RFC9421], Section 4.3). They are not AAuth signatures, and this document does not define their verification.
 
-When a server receives a signed request, it MUST perform the following steps on that signature. Any failure MUST result in a `401` response with the appropriate `Signature-Error` header ([@!I-D.hardt-httpbis-signature-key]).
+When a server receives a signed request, it MUST perform the following steps on that signature. Any failure MUST result in a `401` response with the appropriate `Signature-Error` header ([@!OpenID.SignatureKeys]).
 
 1. Extract the `Signature`, `Signature-Input`, and `Signature-Key` headers. If any are missing, or `Signature-Key` has more than one member, return `invalid_signature`.
 2. Verify that the `Signature-Input` covers the required components (#covered-components) and any additional components the server requires. If not, return `invalid_input` with `required_input`.
 3. Verify the `created` parameter is present and within the server's signature validity window of the server's current time. The default window is 60 seconds; servers MAY advertise a different window via metadata (`signature_window` in resource metadata). Return `invalid_signature` if `created` is older than the window, and `clock_skew` if it is further ahead of the server's clock than the window. Servers and agents SHOULD synchronize their clocks using NTP ([@RFC5905]).
 4. Read the scheme of the `Signature-Key` member. If the scheme is not one the server implements, including any scheme this profile does not use at an endpoint this document defines (#keying-material) and any unregistered value, return `unsupported_scheme` with an `Accept-Signature-Scheme` header naming the schemes the server accepts. A server MUST NOT fail in a scheme-specific or undefined manner on an unrecognized scheme.
-5. Obtain the public key from the `Signature-Key` header according to the scheme ([@!I-D.hardt-httpbis-signature-key]). Return `invalid_key` if the key cannot be parsed, `unknown_key` if the key is not found at the `jwks_uri`, `invalid_jwt` if a JWT scheme fails verification, `expired_jwt` if the JWT has expired, `clock_skew` if the server applies the OPTIONAL bound on `iat` (#common-verification) and the JWT's `iat` is further ahead of the server's clock than the validity window, `revoked_jwt` if the JWT verifies but the server holds a revocation for it (#token-revocation), or `issuer_missing` / `issuer_mismatch` if the issuer's metadata document fails the checks in (#metadata-documents).
+5. Obtain the public key from the `Signature-Key` header according to the scheme ([@!OpenID.SignatureKeys]). Return `invalid_key` if the key cannot be parsed, `unknown_key` if the key is not found at the `jwks_uri`, `invalid_jwt` if a JWT scheme fails verification, `expired_jwt` if the JWT has expired, `clock_skew` if the server applies the OPTIONAL bound on `iat` (#common-verification) and the JWT's `iat` is further ahead of the server's clock than the validity window, `revoked_jwt` if the JWT verifies but the server holds a revocation for it (#token-revocation), or `issuer_missing` / `issuer_mismatch` if the issuer's metadata document fails the checks in (#metadata-documents).
 6. Determine the signature algorithm from the `alg` member of the obtained key (#signature-algorithms). Return `unsupported_algorithm` if `alg` is absent, is a polymorphic identifier, or names an algorithm or key type the server does not implement, and include an `Accept-Signature-Alg` header naming the algorithms the server accepts. Return `invalid_key` if the key's `kty` or `crv` disagrees with its `alg`.
 7. Verify the HTTP Message Signature ([@!RFC9421]) using the obtained public key and determined algorithm. Return `invalid_signature` if verification fails.
 
 An `Accept-Signature-Alg` header names exactly the algorithms the server accepts. A server MAY omit either `Accept-Signature-*` header where enumerating what it accepts to an unauthenticated caller is judged a disclosure risk.
 
-This profile uses `401` for every signature failure, where the HTTP Signature Keys specification uses `400` for most of them (#why-401-signature-failures). A `403` response denies access after the signature verified. Per ([@!I-D.hardt-httpbis-signature-key]), such a response MUST NOT include a `Signature-Error`, `Accept-Signature-Scheme`, or `Accept-Signature-Alg` header. This applies to the AAuth errors returned with `403` (#token-endpoint-error-codes), (#mission-endpoint-errors), and (#polling-error-codes).
+This profile uses `401` for every signature failure, where the OpenID Signature Keys specification uses `400` for most of them (#why-401-signature-failures). A `403` response denies access after the signature verified. Per ([@!OpenID.SignatureKeys]), such a response MUST NOT include a `Signature-Error`, `Accept-Signature-Scheme`, or `Accept-Signature-Alg` header. This applies to the AAuth errors returned with `403` (#token-endpoint-error-codes), (#mission-endpoint-errors), and (#polling-error-codes).
 
 #### Signature-Key Scheme Rejection {#scheme-rejection}
 
@@ -2370,7 +2364,7 @@ A verifier that first sees a signed artifact after a delay, such as a batch pipe
 
 ## JWKS Discovery and Caching {#jwks-discovery}
 
-All AAuth token verification requires discovering the issuer's signing keys via the `{iss}/.well-known/{dwk}` pattern defined in the HTTP Signature Keys specification ([@!I-D.hardt-httpbis-signature-key]).
+All AAuth token verification requires discovering the issuer's signing keys via the `{iss}/.well-known/{dwk}` pattern defined in the OpenID Signature Keys specification ([@!OpenID.SignatureKeys]).
 
 Every key an AAuth server publishes at its `jwks_uri` MUST carry a fully-specified `alg` member (#signature-algorithms), even though [@!RFC7517] makes the member OPTIONAL; the `Signature-Key` header identifies a key without describing it, so the JWKS is the only channel for the algorithm. Deployments reusing an existing JWKS need only ensure that the keys AAuth selects by `kid` carry `alg`.
 
@@ -2380,7 +2374,7 @@ Implementations MUST cache JWKS responses and SHOULD respect HTTP cache headers 
 
 If a cached key matching the JWT `kid` fails signature verification, the verifier SHOULD refresh the issuer's JWKS once and retry before returning `unknown_key` (if the key is then absent) or `invalid_jwt` (if verification still fails), subject to the once-per-minute floor.
 
-Before fetching any issuer metadata or `jwks_uri`, verifiers MUST apply egress admission per ([@!I-D.hardt-httpbis-signature-key]).
+Before fetching any issuer metadata or `jwks_uri`, verifiers MUST apply egress admission per ([@!OpenID.SignatureKeys]).
 
 ## AAuth Tokens {#aauth-tokens}
 
@@ -2397,7 +2391,7 @@ Header:
 Payload:
 
 - `iss`: The issuer's server identifier (#server-identifiers).
-- `dwk`: The issuer's well-known metadata document name, for key discovery ([@!I-D.hardt-httpbis-signature-key]).
+- `dwk`: The issuer's well-known metadata document name, for key discovery ([@!OpenID.SignatureKeys]).
 - `jti`: Unique token identifier for replay detection, audit, and revocation (#token-revocation).
 - `iat`: Issued-at timestamp. REQUIRED. Not a validity check (#common-verification).
 - `exp`: Expiration timestamp. Lifetime limits are stated per token type.
@@ -2408,11 +2402,11 @@ Payload:
 Verify per [@!RFC7515] and [@!RFC7519]:
 
 1. Decode the JWT header. Verify `typ` is the expected type.
-2. Verify `dwk` is the expected metadata document name. Discover the issuer's JWKS via `{iss}/.well-known/{dwk}` per the HTTP Signature Keys specification ([@!I-D.hardt-httpbis-signature-key]) and (#jwks-discovery). Locate the key matching the JWT header `kid` and verify the JWT signature.
+2. Verify `dwk` is the expected metadata document name. Discover the issuer's JWKS via `{iss}/.well-known/{dwk}` per the OpenID Signature Keys specification ([@!OpenID.SignatureKeys]) and (#jwks-discovery). Locate the key matching the JWT header `kid` and verify the JWT signature.
 3. Verify `exp` is in the future, judged by the verifier's own clock. This document defines no tolerance for clock skew on `exp`.
 4. Verify `iss` is a valid server identifier (#server-identifiers).
 
-`iat` is not a validity check. A verifier MAY refuse a token whose `iat` is ahead of its clock by its own policy; the bound SHOULD be its signature validity window (#verification), 60 seconds by default. A verifier that refuses answers `clock_skew`: in the body for a token carried as a request parameter (#token-endpoint-error-codes), and as `Signature-Error: error=clock_skew` ([@!I-D.hardt-httpbis-signature-key]) for the token in the `Signature-Key` header. A verifier MAY use `iat` to bound the age of a token by its own policy; this document defines no such bound. `exp` minus `iat` MUST NOT exceed the one-hour ceiling of a person token (#person-token-structure) or an auth token (#auth-token-structure), and SHOULD NOT exceed the recommended lifetime of an agent token (#agent-tokens) or a resource token (#resource-token-structure).
+`iat` is not a validity check. A verifier MAY refuse a token whose `iat` is ahead of its clock by its own policy; the bound SHOULD be its signature validity window (#verification), 60 seconds by default. A verifier that refuses answers `clock_skew`: in the body for a token carried as a request parameter (#token-endpoint-error-codes), and as `Signature-Error: error=clock_skew` ([@!OpenID.SignatureKeys]) for the token in the `Signature-Key` header. A verifier MAY use `iat` to bound the age of a token by its own policy; this document defines no such bound. `exp` minus `iat` MUST NOT exceed the one-hour ceiling of a person token (#person-token-structure) or an auth token (#auth-token-structure), and SHOULD NOT exceed the recommended lifetime of an agent token (#agent-tokens) or a resource token (#resource-token-structure).
 
 The token's own section adds the checks specific to it. A token presented in the `Signature-Key` header that fails any of these steps is a signature failure and is answered per (#verification); a token carried as a request parameter that fails is answered with the parameter's own error code (#token-endpoint-error-codes).
 
@@ -2668,7 +2662,7 @@ Initial request (with Prefer: wait=N)
 
 ### Authentication Errors
 
-A `401` response from any AAuth endpoint uses the `Signature-Error` header as defined in ([@!I-D.hardt-httpbis-signature-key]). The header, not the response body, is the machine-readable carrier; agents MUST NOT depend on the body for signature error handling. A server returning `unsupported_scheme` SHOULD include `Accept-Signature-Scheme`, and one returning `unsupported_algorithm` SHOULD include `Accept-Signature-Alg` (#verification).
+A `401` response from any AAuth endpoint uses the `Signature-Error` header as defined in ([@!OpenID.SignatureKeys]). The header, not the response body, is the machine-readable carrier; agents MUST NOT depend on the body for signature error handling. A server returning `unsupported_scheme` SHOULD include `Accept-Signature-Scheme`, and one returning `unsupported_algorithm` SHOULD include `Accept-Signature-Alg` (#verification).
 
 ### Error Response Format {#error-response-format}
 
@@ -2870,7 +2864,7 @@ A request whose signature does not verify is answered with `401` and the `Signat
 
 A recipient MUST say that a revoked token was revoked, not that it is malformed or expired. Where it says so depends on how the token was carried:
 
-- **Agent, person, or auth token in the `Signature-Key` header**: `401` with `Signature-Error: error=revoked_jwt` ([@!I-D.hardt-httpbis-signature-key]). A resource refusing a revoked auth token SHOULD also include `AAuth-Requirement: requirement=person-token` (#requirement-person-token). It MUST NOT answer with `requirement=auth-token` and a resource token, since the PS or AS would reject a resource token naming a revoked token with `revoked_presented_token`. For a revoked agent token no requirement repairs it; the agent obtains a fresh one from its provider.
+- **Agent, person, or auth token in the `Signature-Key` header**: `401` with `Signature-Error: error=revoked_jwt` ([@!OpenID.SignatureKeys]). A resource refusing a revoked auth token SHOULD also include `AAuth-Requirement: requirement=person-token` (#requirement-person-token). It MUST NOT answer with `requirement=auth-token` and a resource token, since the PS or AS would reject a resource token naming a revoked token with `revoked_presented_token`. For a revoked agent token no requirement repairs it; the agent obtains a fresh one from its provider.
 - **A token carried as a request parameter**: the signature verified, so this is not a `401`. The recipient returns `revoked_<parameter>_token` in the response body (#token-endpoint-error-codes). A pending request already started against a withdrawn resource token, or whose `presented_token`, `subagent_token`, upstream token, or agent's agent token is revoked while it waits, or whose agent's binding to the person is revoked while it waits, terminates with `revoked` (#polling-error-codes), with `detail` saying which.
 
 Verifying a token does not ask the issuer about that token, so a resource learns of a revocation only when one reaches its revocation endpoint. A party that no revocation reaches is bounded by token lifetime alone: at most one hour for an auth token or a person token, five minutes for a resource token, and 24 hours for an agent token presented directly to a resource. Deployments requiring immediate termination should issue shorter-lived tokens rather than rely on revocation reaching every holder.
@@ -2893,7 +2887,7 @@ Both modes are complete and useful on their own. Adding a PS (PS authorization, 
 A resource that wants agents to discover and use it with no prior integration SHOULD publish two things in its `aauth-resource.json` (#resource-metadata):
 
 - **`access_mode`** — the credential flow the agent should expect: `agent-token`, `person-token`, `session-token`, or `auth-token`.
-- **An R3 vocabulary.** Resources SHOULD advertise an R3 vocabulary (`r3_vocabularies`, [@?I-D.hardt-aauth-r3]) describing their operations, so that an agent that knows only the resource's hostname can learn the API and begin using it. The R3 document itself is fetched only by the AS and PS, not the agent; the vocabulary (an OpenAPI, MCP, gRPC, or similar API description) is the agent-facing surface.
+- **An R3 vocabulary.** Resources SHOULD advertise an R3 vocabulary (`r3_vocabularies`, [@?AAuth.R3]) describing their operations, so that an agent that knows only the resource's hostname can learn the API and begin using it. The R3 document itself is fetched only by the AS and PS, not the agent; the vocabulary (an OpenAPI, MCP, gRPC, or similar API description) is the agent-facing surface.
 
 An agent onboards as follows:
 
@@ -2911,7 +2905,7 @@ Throughout, the agent runs a single loop: make the request, read any `AAuth-Requ
 
 Each step builds on the previous one. An agent that adopts any step gains immediate value.
 
-1. **Obtain an agent token and sign requests** (the `jwt` scheme, `typ: aa-agent+jwt`): The agent has a full AAuth identity with an `aauth:local@domain` identifier issued by an agent provider. It signs requests using HTTP Message Signatures ([@!RFC9421]) per the Signature-Key specification ([@!I-D.hardt-httpbis-signature-key]) and presents its agent token via the `Signature-Key` header under the `jwt` scheme. Resources that recognize signatures can verify the agent's identity and apply access control. Resources that don't ignore the signature and `Signature-Key` headers — existing auth mechanisms continue to work. This enables identity-based access.
+1. **Obtain an agent token and sign requests** (the `jwt` scheme, `typ: aa-agent+jwt`): The agent has a full AAuth identity with an `aauth:local@domain` identifier issued by an agent provider. It signs requests using HTTP Message Signatures ([@!RFC9421]) per the Signature-Key specification ([@!OpenID.SignatureKeys]) and presents its agent token via the `Signature-Key` header under the `jwt` scheme. Resources that recognize signatures can verify the agent's identity and apply access control. Resources that don't ignore the signature and `Signature-Key` headers — existing auth mechanisms continue to work. This enables identity-based access.
 2. **Add a person server** (include `ps` claim in agent token): The agent can obtain auth tokens from its PS directly. Resources in three-party and four-party modes can issue resource tokens targeting the PS. Enables PS-issued auth tokens with user identity, `tenant`, `groups`, and `roles` claims.
 3. **Add governance** (create a mission): The agent creates a mission at its PS, gaining permissions, audit, PS-relayed interactions, and consent-managed resource access. The mission can be as simple as the user's prompt.
 
@@ -2919,7 +2913,7 @@ Each step builds on the previous one. An agent that adopts any step gains immedi
 
 Each step builds on the previous one. A resource that adopts any step works with agents at all identity levels.
 
-1. **Recognize AAuth signatures**: Verify HTTP Message Signatures and respond with `Accept-Signature-Scheme` headers ([@!I-D.hardt-httpbis-signature-key]). Resources that don't recognize AAuth ignore the signature headers — existing auth mechanisms continue to work. This is identity-based access.
+1. **Recognize AAuth signatures**: Verify HTTP Message Signatures and respond with `Accept-Signature-Scheme` headers ([@!OpenID.SignatureKeys]). Resources that don't recognize AAuth ignore the signature headers — existing auth mechanisms continue to work. This is identity-based access.
 2. **Manage authorization**: Handle authorization with interaction, consent, or existing infrastructure — via `401` responses, an authorization endpoint, or both. Return `AAuth-Access` headers (#aauth-access) for subsequent calls. Raised on the agent's own calls, this is resource-managed access (two-party). A request to the authorization endpoint presents a person token (#authorization-endpoint-request), so authorization there is resource-local authorization that follows PS-issued identity.
 3. **Accept identity claims from any PS**: Verify person tokens and issue resource tokens with `aud` = the `iss` of the person token verified. The agent's PS returns an auth token asserting identity claims about the user and consent for the requested scope; the resource applies its own policy. This is PS authorization access (three-party).
 4. **Deploy an access server**: Issue resource tokens with `aud` = AS URL. The PS federates with the AS. This is federated access (four-party).
@@ -2947,7 +2941,7 @@ All AAuth tokens are proof-of-possession tokens: the holder must prove possessio
 - Pending URLs are on the same origin as the server that issued them (#deferred-responses)
 - Servers MUST verify the agent's identity on every poll
 - A poll is signed under the same agent identity, and presents the same type of credential, as the request that received the `202`, except where a flow names the credential its polls present, as deferred delivery does with the auth token (#deferred-auth-token)
-- Once a terminal response is returned, the pending URL MUST return `410 Gone`, except where a flow requires a repeated presentation of the same token to be answered from a retained result — deferred auth-token delivery (#deferred-auth-token) and per-call grants ([@?I-D.hardt-aauth-r3]) — in which case the URL answers from the record until its retention ends, and returns `410 Gone` after
+- Once a terminal response is returned, the pending URL MUST return `410 Gone`, except where a flow requires a repeated presentation of the same token to be answered from a retained result — deferred auth-token delivery (#deferred-auth-token) and per-call grants ([@?AAuth.R3]) — in which case the URL answers from the record until its retention ends, and returns `410 Gone` after
 
 ## Untrusted Input {#untrusted-input}
 
@@ -3114,10 +3108,10 @@ This specification registers the following well-known URIs per [@!RFC8615]:
 
 | URI Suffix | Change Controller | Reference |
 |---|---|---|
-| `aauth-agent.json` | IETF | This document, (#agent-provider-metadata) |
-| `aauth-person.json` | IETF | This document, (#ps-metadata) |
-| `aauth-access.json` | IETF | This document, (#access-server-metadata) |
-| `aauth-resource.json` | IETF | This document, (#resource-metadata) |
+| `aauth-agent.json` | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document, (#agent-provider-metadata) |
+| `aauth-person.json` | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document, (#ps-metadata) |
+| `aauth-access.json` | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document, (#access-server-metadata) |
+| `aauth-resource.json` | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document, (#resource-metadata) |
 
 ## Link Relation Type Registration
 
@@ -3130,7 +3124,7 @@ This specification registers the following link relation type in the IANA Link R
 
 ## Media Type Registrations
 
-This specification registers the following media types. AAuth Events ([@?I-D.hardt-aauth-events]) registers the `application/aa-subscribe+jwt` and `application/aa-event+jwt` media types.
+This specification registers the following media types. AAuth Events ([@?AAuth.Events]) registers the `application/aa-subscribe+jwt` and `application/aa-event+jwt` media types.
 
 ### application/aa-agent+jwt
 
@@ -3144,6 +3138,11 @@ This specification registers the following media types. AAuth Events ([@?I-D.har
 - Published specification: This document, (#agent-tokens)
 - Applications that use this media type: AAuth agents, PSes, and ASes
 - Fragment identifier considerations: N/A
+- Person & email address to contact for further information: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
+- Intended usage: COMMON
+- Restrictions on usage: none
+- Author: Dick Hardt
+- Change controller: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
 
 ### application/aa-auth+jwt
 
@@ -3157,6 +3156,11 @@ This specification registers the following media types. AAuth Events ([@?I-D.har
 - Published specification: This document, (#auth-tokens)
 - Applications that use this media type: AAuth ASes, agents, and resources
 - Fragment identifier considerations: N/A
+- Person & email address to contact for further information: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
+- Intended usage: COMMON
+- Restrictions on usage: none
+- Author: Dick Hardt
+- Change controller: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
 
 ### application/aa-person+jwt
 
@@ -3170,6 +3174,11 @@ This specification registers the following media types. AAuth Events ([@?I-D.har
 - Published specification: This document, (#person-tokens)
 - Applications that use this media type: AAuth PSes, agents, and resources
 - Fragment identifier considerations: N/A
+- Person & email address to contact for further information: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
+- Intended usage: COMMON
+- Restrictions on usage: none
+- Author: Dick Hardt
+- Change controller: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
 
 ### application/aa-resource+jwt
 
@@ -3183,6 +3192,11 @@ This specification registers the following media types. AAuth Events ([@?I-D.har
 - Published specification: This document, (#resource-tokens)
 - Applications that use this media type: AAuth resources and ASes
 - Fragment identifier considerations: N/A
+- Person & email address to contact for further information: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
+- Intended usage: COMMON
+- Restrictions on usage: none
+- Author: Dick Hardt
+- Change controller: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
 
 ## JWT Claims Registrations
 
@@ -3190,14 +3204,33 @@ This specification registers the following claims in the IANA "JSON Web Token Cl
 
 | Claim Name | Claim Description | Change Controller | Reference |
 |---|---|---|---|
-| `dwk` | Discovery Well-Known document name | IETF | This document |
-| `ps` | Person server URL — the agent's person server in an agent token, and the person server whose namespace `sub` belongs to in a resource or auth token | IETF | This document |
-| `agent_jkt` | JWK Thumbprint of the agent's signing key, in a resource token | IETF | This document |
-| `parent_agent` | Parent agent identifier in a sub-agent's agent token | IETF | This document |
-| `presented_jti` | The `jti` of the person token or auth token a resource token is bound to | IETF | This document |
-| `mission_s256` | SHA-256 hash of the approved mission JSON, in person, resource, and auth tokens | IETF | This document |
-| `account` | Account the authorization is for, in resource and auth tokens | IETF | This document |
-| `interaction` | Resource interaction step required before authorization, an object with `url` and `code`, in a resource token | IETF | This document |
+| `dwk` | Discovery Well-Known document name | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document |
+| `ps` | Person server URL — the agent's person server in an agent token, and the person server whose namespace `sub` belongs to in a resource or auth token | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document |
+| `agent_jkt` | JWK Thumbprint of the agent's signing key, in a resource token | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document |
+| `parent_agent` | Parent agent identifier in a sub-agent's agent token | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document |
+| `presented_jti` | The `jti` of the person token or auth token a resource token is bound to | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document |
+| `mission_s256` | SHA-256 hash of the approved mission JSON, in person, resource, and auth tokens | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document |
+| `account` | Account the authorization is for, in resource and auth tokens | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document |
+| `interaction` | Resource interaction step required before authorization, an object with `url` and `code`, in a resource token | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document |
+
+## URI Scheme Registration
+
+This specification registers the `aauth` URI scheme in the "Uniform Resource Identifier (URI) Schemes" registry ([@!RFC7595]):
+
+- Scheme name: `aauth`
+- Status: Permanent
+- Applications/protocols that use this scheme: AAuth Protocol
+- Contact: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
+- Change controller: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
+- Reference: This document, (#agent-identifiers)
+
+The `aauth` URI scheme follows the pattern established by the `acct` scheme ([@RFC7565]). An `aauth` URI identifies an agent instance and has the syntax `aauth:local@domain`, where `local` is the agent-specific part and `domain` is the agent provider's domain name. The `aauth` URI is used in the `sub` and `parent_agent` claims of agent tokens and in the `agent` field of the mission blob.
+
+# OpenID Foundation Registries {#oidf-registries}
+
+This specification establishes the following registries, maintained by the OpenID Foundation.
+
+> **Editor's Note:** The OpenID Foundation will need to create these registries. Their location and the address to which registration requests are sent are to be determined.
 
 ## AAuth Requirement Value Registry
 
@@ -3248,9 +3281,9 @@ This specification establishes the AAuth Access Mode Value Registry, used as val
 
 ## Designated Expert Instructions {#designated-expert-instructions}
 
-Registration requests for the AAuth Requirement Value, AAuth Capability Value, AAuth Platform Value, and AAuth Access Mode Value registries are evaluated by a designated expert appointed by the IESG, using the Specification Required policy ([@!RFC8126], Section 4.6).
+Registration requests for the AAuth Requirement Value, AAuth Capability Value, AAuth Platform Value, and AAuth Access Mode Value registries are evaluated by a designated expert appointed by the OpenID Foundation, using the Specification Required policy ([@!RFC8126], Section 4.6).
 
-Registration requests should be sent to IANA, which will forward them to the designated expert. The expert is expected to respond within two weeks. Denials should include an explanation and, if applicable, suggestions for how the request could be revised to be successful.
+Registration requests are sent to the OpenID Foundation, which forwards them to the designated expert. The expert is expected to respond within two weeks. Denials should include an explanation and, if applicable, suggestions for how the request could be revised to be successful.
 
 A registration request must include the proposed value, a brief description of its meaning, and a reference to the specification defining it. The designated expert should verify that:
 
@@ -3260,159 +3293,6 @@ A registration request must include the proposed value, a brief description of i
 - For the Requirement Value and Capability Value registries, the specification defines the protocol behavior expected of a party that declares or encounters the value, including how a party that does not understand the value behaves.
 - For the Platform Value registry, the value describes a distinct runtime context that is meaningful for display to a person at a consent screen or dashboard, and the description does not overstate the security properties the value conveys.
 - For the Access Mode Value registry, the value names a credential flow an agent can carry out, the specification defines what the agent presents and how it obtains it, and an agent that does not understand the value can still fall back to the runtime `AAuth-Requirement`.
-
-## URI Scheme Registration
-
-This specification registers the `aauth` URI scheme in the "Uniform Resource Identifier (URI) Schemes" registry ([@!RFC7595]):
-
-- Scheme name: `aauth`
-- Status: Permanent
-- Applications/protocols that use this scheme: AAuth Protocol
-- Contact: IETF
-- Change controller: IETF
-- Reference: This document, (#agent-identifiers)
-
-The `aauth` URI scheme follows the pattern established by the `acct` scheme ([@RFC7565]). An `aauth` URI identifies an agent instance and has the syntax `aauth:local@domain`, where `local` is the agent-specific part and `domain` is the agent provider's domain name. The `aauth` URI is used in the `sub` and `parent_agent` claims of agent tokens and in the `agent` field of the mission blob.
-
-# Implementation Status
-
-*Note: This section is to be removed before publishing as an RFC.*
-
-Known implementations are listed at <https://github.com/openid/aauth/blob/main/resources.md#implementations>.
-
-# Document History
-
-*Note: This section is to be removed before publishing as an RFC.*
-
-- draft-hardt-oauth-aauth-protocol-12
-  - The person is identified by `(ps, sub)` in every token, and a resource MUST NOT key on `(iss, sub)` for an AS-issued token. `tenant` is not part of the identifier. Issues #210, #215.
-  - The AS verifies `agent_token` and `subagent_token`; added `invalid_agent_token` and `expired_agent_token`. The PS verifies `subagent_token` without step 1 of Agent Token Verification. Issue #199.
-  - Parent-mediated authorization: the auth token's `cnf.jwk` is compared with the `subagent_token`'s, and the sub-agent verifies `aud` and `cnf`. A person token or auth token expires no later than the earliest agent token the request carried. Issues #225, #228.
-  - Added Related Specifications. The R3, Events, and Budgets references point at the datatracker. Issues #201, #203.
-  - Metadata Documents: a reader MUST ignore members it does not recognize, and a deployment MAY bind metadata and JWKS to an OpenID Federation Trust Chain. Every `_endpoint` member MUST use `https` with no query or fragment. Issues #202, #211, #290.
-  - A request with a body to a resource's authorization endpoint MUST cover `content-digest` and `content-type`. Body components named in `additional_signature_components` apply only to requests that carry a body. Issues #230, #232.
-  - A server uses the `jwks_uri` scheme for the requests this document defines; a companion specification MAY define the scheme for its own. Issue #217.
-  - `revoked_jwt` applies to a revoked JWT that has also expired. The polling `revoked` code covers `presented_token`, `subagent_token`, and the agent-person binding. Issues #274, #279.
-  - A poll presents the same agent identity and credential type as the request that received the `202`. `updated_request` is a `POST` exception. Issues #239, #273.
-  - Interaction: the decision is recorded at the server hosting the interaction URL; the host accepts only a `callback` on the requesting agent's origin or on that of a PS that relayed the interaction; the PS does not redirect the person to a loopback, private, or link-local host; in four-party access the PS resolves a resource's interaction before federating. Issues #227, #272, #276, #277.
-  - Missions: an accepted update returns its persisted bytes as `update`; `approved_at` does not make `s256` unique; the PS or the person decides; the mission log is the PS's record of what reached it. Issues #49, #237, #242, #278.
-  - An agent identifier is stable across rotation of the request-signing key. In AAuth Bootstrap, replacing the durable key makes a new agent. Issue #252.
-  - The agent presents an auth token where the resource authorizes on it, and an agent token where an endpoint requires one. Issue #218.
-  - The authorization endpoint's `scope` is REQUIRED unless a companion specification replaces it. Issue #213.
-  - `requirement=auth-token` is `401` or `202` in Requirement Values and Resource Metadata. Issues #209, #240.
-  - Removed JWT Type Registrations. Issue #214.
-  - The introduction, the agent provider rationale, and the resource adoption path agree with the normative text. Issues #208, #212, #241.
-  - `denied` (403) is a token endpoint and mission endpoint error for an immediate refusal on policy, including a token request signed by a sub-agent, and the PS relays an AS's `denied`. At a mission's URL, `denied` leaves the mission active. The deferred response state machine has a `403` branch for the initial request. Issues #229, #235, #236.
-  - A `202` without `Location` is not a pending response: it is the response to the request, such as a held invocation's result, and ends polling. Issue #231.
-  - Revocation Cascade: revoking a parent agent's agent token revokes the person tokens and auth tokens the PS issued in the parent's parent-mediated requests, although they are bound to sub-agent keys. Issue #233.
-  - A sub-agent's key MUST differ from its parent's: the agent provider does not issue a sub-agent token with the parent's key, and the PS rejects with `invalid_subagent_token` a `subagent_token` whose `cnf.jwk` is the signing key. Issue #234.
-  - Revocation Cascade: for every mission termination reason, not only `revoked`, the PS SHOULD revoke the person tokens and auth tokens it issued under the mission and terminate what it federated. `revoked` is a reason, not a state. Issue #238.
-  - A request whose target has a query MUST cover `@query`. Added the OPTIONAL `nonce` signature parameter. The replay cache key adds `nonce` and `@query`. Issue #222.
-  - `requirement=agent-token` takes an OPTIONAL `agent-claims` parameter naming claims the agent token must carry. Issue #145.
-  - Mission nondisclosure applies at every PS endpoint that accepts a mission: the PS checks ownership before checking that the mission is active, so an agent that does not own the mission receives `mission_not_found`, never `mission_terminated`. `mission_not_found` and `mission_terminated` are token endpoint errors. Call chaining is exempt from the ownership check. Issue #226.
-  - Revocation Cascade and Mission Management point to Mission Status Errors for a request naming a terminated mission, rather than naming `mission_terminated`. Interaction Endpoint Errors lists `mission_not_found` and `mission_terminated`. Issue #226.
-  - Implementation Status points to the list of known implementations in the OpenID AAuth repository. Issue #265.
-  - Error Response Format: `detail` is a Markdown string, sanitized before rendering.
-  - Verification (Server): a request's `Signature-Key` carries exactly one member, and the server verifies the signature that member's label names. A `Signature-Key` with more than one member is `invalid_signature`. Other signatures, such as a proxy's, are not AAuth signatures. Issue #275.
-  - Terminology: an agent acts on behalf of a person, is identified by its agent identifier, and signs with the key its agent token binds to it. A resource that sees only the agent token does not learn the person. Issue #303.
-  - A PS gives every mission it approves, and every accepted update to a mission, a unique `s256`, using a later `approved_at` or acceptance time where the bytes would otherwise repeat. Replaces the MAY added for #242. Issue #305.
-  - An agent identifier, the agent token's `sub`, is stable across issuance of fresh agent tokens as well as rotation of the request-signing key. Issue #308.
-
-- draft-hardt-oauth-aauth-protocol-11
-  - Restructured for readability: sections follow the order an implementer meets them, each normative statement is made once, and rationale moved from Protocol Primitives to the Design Rationale appendix. Agent Identity is now Agents, with an Agent Provider subsection; Person Token moved under the Person Token Endpoint.
-  - A revocation request's signature MUST cover `content-digest` and `content-type` at every recipient. Issue #165.
-  - Token Revocation: a PS cascades an agent token revocation by agent identity; a recipient records revoked resource tokens it has not seen; added `rate_limited`; the polling `revoked` code covers any token a pending request depends on. Issues #178, #179, #180, #182, #185.
-  - Token Revocation: defined polling of a `202`, the `200` body, and how long a recipient holds the connection. Issues #181, #183, #184.
-  - A resource token MAY carry `login_hint`, which the agent passes to its PS. Issue #163.
-  - Adoption Matrix: the Agent column names the auth token in the PS authorization and federated authorization rows. Issue #161.
-  - The person token request takes the OPTIONAL parameters of the auth token request. Issues #175, #177.
-  - Call chaining accepts a person token as `upstream_token`; downstream tokens expire no later than the upstream token and carry its `mission_s256`. A sub-agent's agent token `iss` MUST equal its parent's.
-  - An intermediary MUST be its own agent provider.
-  - A revocation recipient answers once its cascade is terminal, and an AS reports the outcome to the PS in `downstream`. A person token revocation reaches call chains. Issue #173.
-  - The agent identifier `local` part accepts uppercase letters. Issue #164.
-  - Added the person token (`aa-person+jwt`), `person_token_endpoint`, and `requirement=person-token`. Issues #87, #97.
-  - Five resource access modes and the AAuth Access Mode Value Registry. Renamed `token_endpoint` to `auth_token_endpoint`; the resource-managed credential is the session token.
-  - A resource MUST verify a person token or auth token before issuing a resource token. No token a resource reads carries an agent identifier; `act` removed. Auth tokens carry `ps` and a directed `sub`.
-  - Added `presented_jti` and the `presented_token` parameter. Issues #95, #152.
-  - Missions: `mission_s256` replaces the `mission` object; `AAuth-Mission` and `approver` removed; the mission endpoint takes propose, update, and completion; added `mission_terminated`.
-  - Call chaining routes on the auth token's `ps` claim.
-  - Token Revocation reworked: the request is `jti` and `exp`, each token type has one recipient, and a revoked token is answered `revoked_jwt` or `revoked_<parameter>_token`. Issues #146, #154.
-  - Expiry: `exp` has no tolerance, `iat` is REQUIRED, and the agent refreshes with five minutes left.
-  - A server signing in its own right uses the `jwks_uri` scheme. Requests with a body to a PS or AS MUST cover `content-digest` and `content-type`. Added `accept_signature_algs`. Issue #94.
-  - Consent Presentation: resource-asserted and agent-asserted content MUST be visually distinguished.
-  - Added the Supervisor role, the PS conformance floor, and the Minimal Person Server appendix. Removed Third-Party Login and `login_endpoint`. Issue #155.
-  - `requirement=auth-token` MAY be delivered as a `202` deferred response. Added `as_unreachable` and the `aauth-resource` link relation. Issue #92.
-  - Consistency pass: common JWT claims and verification stated once, typed error codes only for tokens passed as parameters, and every party MUST support `Ed25519`.
-
-- draft-hardt-oauth-aauth-protocol-10
-  - Adopted `Ed25519` ([@!RFC9864]) in place of `EdDSA`; `alg` is REQUIRED and fully specified. Issue #57.
-  - A `cnf` JWK and every key at an AAuth server's `jwks_uri` MUST carry `alg`.
-  - Aligned verification and error codes with [@!I-D.hardt-httpbis-signature-key].
-  - Revocation identifies a token by `(iss, jti)`; an agent provider revokes an agent token at the PS. Issues #59, #60.
-  - A downstream issuer MUST NOT copy a directed `sub` from an upstream token. Issue #41.
-  - Added the OPTIONAL `account` authorization endpoint parameter. Issue #52.
-
-- draft-hardt-oauth-aauth-protocol-09
-  - Clarification chat: added the `action` discriminator.
-  - Errors use RFC 9457 problem details.
-
-- draft-hardt-oauth-aauth-protocol-08
-  - Call chaining: upstream token `aud` MUST equal the intermediary's agent token `iss`; routing follows the upstream auth token.
-  - The interaction code is a correlation identifier, not a credential.
-
-- draft-hardt-oauth-aauth-protocol-07
-  - Added Interaction Callback Errors. Added Joshua Gay to Acknowledgments.
-
-- draft-hardt-oauth-aauth-protocol-06
-  - Interoperability clarifications from Joshua Gay's feedback. The interoperability demo profile moved to a separate document.
-
-- draft-hardt-oauth-aauth-protocol-05
-  - `act` is OPTIONAL; `act.agent` names the immediate upstream agent.
-
-- draft-hardt-oauth-aauth-protocol-04
-  - Replaced `act.sub` with `act.agent`. Issue #47.
-
-- draft-hardt-oauth-aauth-protocol-03
-  - Metadata: added a common-fields table and documented the RFC 9728 divergences.
-  - Metadata: added `documentation_uri`.
-  - Updated the Crockford base32 citation.
-
-- draft-hardt-oauth-aauth-protocol-02
-  - Added sub-agents.
-  - Renamed `interaction_required` to `user_unreachable`; added `interaction_unavailable` and `max_wait`.
-  - Added `capabilities` and `prompt` to the PS token endpoint.
-  - Added `requirement=agent-token`.
-  - Added the `access_mode` resource metadata field and two walkthroughs.
-  - Added a Markdown `description` to each metadata document.
-  - The returned `issuer` MUST match the metadata URL.
-  - Call chaining: the intermediary signs with its own key.
-  - Added rationale for the mandated covered components.
-  - Added a Security Consideration on non-repudiation after key rotation.
-  - Added a pointer to AAuth Bootstrap.
-  - Diagrams use snake_case token names.
-  - Named the mission reference.
-  - AAuth never uses `WWW-Authenticate`.
-  - Specified the interaction `code` format.
-  - Editorial consistency pass.
-
-- draft-hardt-oauth-aauth-protocol-01
-  - Renamed PS-managed access to PS-asserted access.
-  - Renamed Agent Server to Agent Provider.
-  - Added Roles.
-  - Added Policy Evaluation Points.
-  - Added PS-AS Collapse.
-  - Added Trust Posture in PS-Asserted Access.
-  - Added the `platform` and `device` request parameters and the AAuth Platform Value Registry.
-  - Replaced `org` with the `tenant` claim.
-  - Consistency pass.
-  - The AAuth Bootstrap reference is informative.
-
-- draft-hardt-oauth-aauth-protocol-00
-  - Initial draft. Replaces [draft-hardt-aauth-protocol-02](https://datatracker.ietf.org/doc/draft-hardt-aauth-protocol/02/); no technical changes.
-
-# Acknowledgments
-
-The author would like to thank reviewers for their feedback on concepts and earlier drafts, and contributors who raised issues and pull requests: Aaron Parecki, Ben McAdams, Christian Posta, Danny Fuhriman, Dasith Wijesiriwardena, David Brossard, Frederik Krogsdal Jacobsen, He Gu, Jared Hanson, Jeoffrey Haeyaert, João André Marques, Joi Ito, Joshua Gay, Karl McGuinness, Ken Huang, Lukas Friman, Mark Hendrickson, Mayur Agnihotri, Nate Barbettini, Nick Gamb, Paul Carleton, Rohan Harikumar, Sanjay Dalal, Scott Motte, Wils Dawson, Yolanda Cao, Zeeshan Khan.
 
 {backmatter}
 
@@ -3550,7 +3430,7 @@ This appendix is informative. It describes how a person server serving one perso
 
 **Long waits.** The person may not answer for hours. The pending record lives as long as the PS chooses (#pending-url-security); the resource token the request carried will have expired by then, and the agent obtains a fresh one and resubmits (#resource-tokens). The PS remembers the decision it already has and applies it to the resubmission without asking again (#resource-tokens).
 
-**Supervision.** The person is the Supervisor (#roles). Every decision the PS cannot make from what it already recorded waits on them, which is the right default for one person and a handful of agents. A PS that wants to answer routine requests without waking the person applies a standing policy on their behalf; how it consults a supervision server for that is defined in AAuth Supervision ([@?I-D.hardt-aauth-supervision]), and is the one thing a minimal PS grows into rather than starts with.
+**Supervision.** The person is the Supervisor (#roles). Every decision the PS cannot make from what it already recorded waits on them, which is the right default for one person and a handful of agents. A PS that wants to answer routine requests without waking the person applies a standing policy on their behalf; how it consults a supervision server for that is defined in AAuth Supervision ([@?AAuth.Supervision]), and is the one thing a minimal PS grows into rather than starts with.
 
 # Design Rationale
 
@@ -3642,7 +3522,7 @@ The four mandated components each close a request-substitution attack, and all f
 
 ### Why `401` for Every Signature Failure {#why-401-signature-failures}
 
-The HTTP Signature Keys specification uses `400` for most signature failures and permits `401` for the recoverable ones. AAuth requests are authenticated by their signature, so a signature that does not verify is an authentication failure rather than a malformed request, and a single status keeps agent retry logic uniform.
+The OpenID Signature Keys specification uses `400` for most signature failures and permits `401` for the recoverable ones. AAuth requests are authenticated by their signature, so a signature that does not verify is an authentication failure rather than a malformed request, and a single status keeps agent retry logic uniform.
 
 ### Why `account` Is Not `login_hint` {#why-account-not-login-hint}
 
@@ -3734,7 +3614,7 @@ In summary, AAuth's core innovations — resource-signed challenges, interaction
 
 `WWW-Authenticate` ([@!RFC9110], Section 11.6.1) tells the client which authentication scheme to use. Its challenge model is "present credentials" — it cannot express progressive requirements, authorization, or deferred approval, and it cannot appear in a `202 Accepted` response.
 
-`AAuth-Requirement` and the `Accept-Signature-*` headers ([@!I-D.hardt-httpbis-signature-key]) coexist with `WWW-Authenticate`. A `401` response MAY include multiple headers, and the client uses whichever it understands:
+`AAuth-Requirement` and the `Accept-Signature-*` headers ([@!OpenID.SignatureKeys]) coexist with `WWW-Authenticate`. A `401` response MAY include multiple headers, and the client uses whichever it understands:
 
 ```http
 HTTP/1.1 401 Unauthorized
@@ -3765,3 +3645,27 @@ OAuth 2.0 ([@!RFC6749]) was designed for delegated access — a user authorizes 
 The Model Context Protocol (MCP) illustrates these limitations. MCP adopted OAuth 2.1 for agent-to-server authorization and immediately needed Dynamic Client Registration ([@RFC7591]) because agents cannot pre-register with every server. But Dynamic Client Registration gives the agent a different `client_id` at each server — the agent still has no portable identity. Tokens are bearer credentials, so a stolen token grants full access. There is no resource identity — the server does not cryptographically prove who it is. There is no governance layer — no missions, no permission management, no audit trail. And the entire authorization model is per-server: each MCP server has its own authorization server, and the agent must discover and register with each one independently. MCP's experience demonstrates that OAuth can be made to work for the first API call, but it cannot provide the identity, governance, and federation that agents need as they operate across trust domains.
 
 Rather than layer these changes onto OAuth — which would break backward compatibility and produce something unrecognizable — AAuth is a new protocol designed for the agent model from the ground up. AAuth complements OAuth: resources can wrap existing OAuth infrastructure behind the AAuth-Access token, and PSes can delegate user authentication to OpenID Connect providers.
+
+# Acknowledgments
+
+The author would like to thank reviewers for their feedback on concepts and earlier drafts, and contributors who raised issues and pull requests: Aaron Parecki, Ben McAdams, Christian Posta, Danny Fuhriman, Dasith Wijesiriwardena, David Brossard, Frederik Krogsdal Jacobsen, He Gu, Jared Hanson, Jeoffrey Haeyaert, João André Marques, Joi Ito, Joshua Gay, Karl McGuinness, Ken Huang, Lukas Friman, Mark Hendrickson, Mayur Agnihotri, Nate Barbettini, Nick Gamb, Paul Carleton, Rohan Harikumar, Sanjay Dalal, Scott Motte, Wils Dawson, Yolanda Cao, Zeeshan Khan.
+
+# Notices
+
+Copyright (c) 2026 The OpenID Foundation.
+
+The OpenID Foundation (OIDF) grants to any Contributor, developer, implementer, or other interested party a non-exclusive, royalty free, worldwide copyright license to reproduce, prepare derivative works from, distribute, perform and display, this Implementers Draft, Final Specification, or Final Specification Incorporating Errata Corrections solely for the purposes of (i) developing specifications, and (ii) implementing Implementers Drafts, Final Specifications, and Final Specification Incorporating Errata Corrections based on such documents, provided that attribution be made to the OIDF as the source of the material, but that such attribution does not indicate an endorsement by the OIDF.
+
+The technology described in this specification was made available from contributions from various sources, including members of the OpenID Foundation and others. Although the OpenID Foundation has taken steps to help ensure that the technology is available for distribution, it takes no position regarding the validity or scope of any intellectual property or other rights that might be claimed to pertain to the implementation or use of the technology described in this specification or the extent to which any license under such rights might or might not be available; neither does it represent that it has made any independent effort to identify any such rights. The OpenID Foundation and the contributors to this specification make no (and hereby expressly disclaim any) warranties (express, implied, or otherwise), including implied warranties of merchantability, non-infringement, fitness for a particular purpose, or title, related to this specification, and the entire risk as to implementing this specification is assumed by the implementer. The OpenID Intellectual Property Rights policy (found at openid.net) requires contributors to offer a patent promise not to assert certain patent claims against other contributors and against implementers. OpenID invites any interested party to bring to its attention any copyrights, patents, patent applications, or other proprietary rights that may cover technology that may be required to practice this specification.
+
+# Document History
+
+[[ To be removed from the final specification ]]
+
+- -00
+  - Contributed to the OpenID Foundation AAuth Working Group as AAuth Protocol 1.0, from draft-hardt-oauth-aauth-protocol-11, with the changes in the -12 editor's copy.
+  - Citations of the other AAuth drafts and of HTTP Signature Keys point at the OpenID Foundation specifications.
+  - The BCP 14 key words paragraph is written out; it rendered as literal `{::boilerplate bcp14-tagged}` markup.
+  - Removed Implementation Status. Known implementations are listed at https://github.com/openid/aauth/blob/main/resources.md#implementations.
+  - The OpenID Foundation AAuth Working Group is the change controller for the IANA registrations.
+  - Registries move from IANA to the OpenID Foundation ((#oidf-registries)), with designated experts appointed by the OpenID Foundation.
